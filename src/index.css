@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  background: #f7f7f5;
+  color: #1f2937;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .bg-usat-cream {
+    background-color: #f7f7f5;
+  }
+
+  .bg-usat-navy {
+    background-color: #09162b;
+  }
+
+  .text-usat-navy {
+    color: #09162b;
+  }
+
+  .text-usat-slate {
+    color: #334155;
+  }
+
+  .text-usat-gold {
+    color: #f6a44d;
+  }
+
+  .bg-usat-gold {
+    background-color: #f6a44d;
+  }
+
+  .font-display {
+    font-family: 'Sora', sans-serif;
+  }
+}
+
+@layer components {
+  .section-kicker {
+    @apply text-xs font-bold uppercase tracking-[0.22em] text-slate-500;
+  }
+
+  .section-title {
+    @apply mt-4 max-w-4xl font-display text-4xl font-semibold leading-tight text-usat-navy sm:text-5xl;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_18px_50px_-28px_rgba(2,6,23,0.34)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_64px_-28px_rgba(2,6,23,0.46)];
+  }
+
+  .feature-card-dark {
+    @apply rounded-3xl border border-white/10 bg-white/[0.03] p-7 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.9)] backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-usat-gold/40;
+  }
+
+  .footer-title {
+    @apply text-sm font-bold uppercase tracking-[0.18em] text-slate-500;
+  }
+
+  .footer-link {
+    @apply mt-3 block text-sm text-slate-600 transition hover:text-usat-navy;
+  }
+}
+
+.fade-slide-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.visible-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pulse-dot {
+  animation: pulseDot 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes pulseDot {
+  0% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.38); }
+  100% { opacity: 0.65; transform: scale(1); }
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+  animation: ticker-scroll 55s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    letter-spacing: -0.03em;
+  }
+}
